@@ -1,7 +1,7 @@
 BACKUP  ~weidu_external/infinitysounds/backup~
 SUPPORT ~https://github.com/Spellhold-Studios/Infinity-Sounds~
 
-VERSION ~v2.2~
+VERSION ~v2.3~
 AUTO_EVAL_STRINGS
 
 README ~infinitysounds/lang/%LANGUAGE%/readme-infinitysounds.html~
