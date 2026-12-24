@@ -994,6 +994,303 @@ END
 
 INCLUDE ~infinitysounds/setup/221-enhance-3d-audio.tpa~
 
+// More EAX Reverb Presets
+BEGIN @228 DESIGNATED 228 LABEL ~s@-IS-More-EAX-Presets~
+REQUIRE_PREDICATE (GAME_IS ~tob~) @1
+
+PRINT @3 SILENT
+
+// environment, volume, decay time, damping, reverb mix => preset name
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ary_eax_presets BEGIN
+   0  ,  0.0    ,   1.0    ,  1.0    ,  0.0  =>  "S@NONE"    // NONE
+   0  ,  0.5    ,   1.493  ,  0.5    ,  1.0  =>  "S@GENRIC"  // GENERIC
+   1  ,  0.25   ,   0.1    ,  0.0    ,  1.0  =>  "S@PADCEL"  // PADDEDCELL
+   2  ,  0.417  ,   0.4    ,  0.666  ,  1.0  =>  "S@ROOM"    // ROOM
+   3  ,  0.653  ,   1.499  ,  0.166  ,  1.0  =>  "S@BATHRM"  // BATHROOM
+   4  ,  0.208  ,   0.478  ,  0.0    ,  1.0  =>  "S@LIVERM"  // LIVINGROOM
+   5  ,  0.5    ,   2.309  ,  0.888  ,  1.0  =>  "S@STONRM"  // STONEROOM
+   6  ,  0.403  ,   4.279  ,  0.5    ,  1.0  =>  "S@AUDTRM"  // AUDITORIUM
+   7  ,  0.5    ,   3.961  ,  0.5    ,  1.0  =>  "S@CONCRT"  // CONCERTHALL
+   8  ,  0.5    ,   2.886  ,  1.304  ,  1.0  =>  "S@CAVE"    // CAVE
+   9  ,  0.361  ,   7.284  ,  0.332  ,  1.0  =>  "S@ARENA"   // ARENA
+  10  ,  0.5    ,  10.0    ,  0.3    ,  1.0  =>  "S@HANGAR"  // HANGAR
+  11  ,  0.153  ,   0.259  ,  2.0    ,  1.0  =>  "S@CARPET"  // CARPETEDHALLWAY
+  12  ,  0.361  ,   1.493  ,  0.0    ,  1.0  =>  "S@HALWAY"  // HALLWAY
+  13  ,  0.444  ,   2.697  ,  0.638  ,  1.0  =>  "S@STONCR"  // STONECORRIDOR
+  14  ,  0.25   ,   1.752  ,  0.776  ,  1.0  =>  "S@ALLEY"   // ALLEY
+  15  ,  0.111  ,   3.145  ,  0.472  ,  1.0  =>  "S@FOREST"  // FOREST
+  16  ,  0.111  ,   2.767  ,  0.224  ,  1.0  =>  "S@CITY"    // CITY
+  17  ,  0.194  ,   7.841  ,  0.472  ,  1.0  =>  "S@MNTAIN"  // MOUNTAINS
+  18  ,  1.0    ,   1.499  ,  0.5    ,  1.0  =>  "S@QUARRY"  // QUARRY
+  19  ,  0.097  ,   2.767  ,  0.224  ,  1.0  =>  "S@PLAIN"   // PLAIN
+  20  ,  0.208  ,   1.652  ,  1.5    ,  1.0  =>  "S@PARKLT"  // PARKINGLOT
+  21  ,  0.652  ,   2.886  ,  0.25   ,  1.0  =>  "S@SWRPIP"  // SEWERPIPE
+  22  ,  1.0    ,   1.499  ,  0.0    ,  1.0  =>  "S@UDWATR"  // UNDERWATER
+  23  ,  0.875  ,   8.392  ,  1.388  ,  1.0  =>  "S@DRUGGD"  // DRUGGED
+  24  ,  0.139  ,  17.234  ,  0.666  ,  1.0  =>  "S@DIZZY"   // DIZZY
+  25  ,  0.486  ,   7.563  ,  0.806  ,  1.0  =>  "S@PSYCHO"  // PSYCHOTIC
+END
+
+// add reverb presets
+ACTION_PHP_EACH ary_eax_presets AS variable => eax_preset BEGIN
+  APPEND ~sndenvrn.2da~ ~%eax_preset% %variable_0% %variable_1% %variable_2% %variable_3% %variable_4%~
+  UNLESS ~^%eax_preset%~
+END
+
+COPY_EXISTING ~sndenvrn.2da~ ~override~
+  PRETTY_PRINT_2DA
+BUT_ONLY
+
+// reassign reverb presets
+COPY_EXISTING ~sndresrf.2da~ ~override~
+  PRETTY_PRINT_2DA // clean whitespace and convert newlines to LF
+  REPLACE_TEXTUALLY ~^.+\(GENRIC\|STONE0\)%LNL%~ ~~
+BUT_ONLY
+
+// area => preset
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ary_assign_eax_presets BEGIN
+  AR0020 => "S@CITY"
+  AR0041 => "S@CITY"
+  AR0042 => "S@FOREST"
+  AR0045 => "S@CITY"
+  AR0046 => "S@CITY"
+  AR0071 => "S@STONCR"
+  AR0087 => "S@STONRM"
+  AR0201 => "S@CAVE"
+  AR0202 => "S@STONCR"
+  AR0203 => "S@STONRM"
+  AR0204 => "S@CAVE"
+  AR0205 => "S@STONCR"
+  AR0206 => "S@CAVE"
+  AR0300 => "S@CITY"
+  AR0310 => "S@CAVE"
+  AR0331 => "S@STONRM"
+  AR0400 => "S@CITY"
+  AR0404 => "S@STONCR"
+  AR0410 => "S@STONRM"
+  AR0411 => "S@STONRM"
+  AR0412 => "S@STONRM"
+  AR0413 => "S@PLAIN"
+  AR0414 => "S@ARENA"
+  AR0418 => "S@CAVE"
+  AR0419 => "S@CAVE"
+  AR0420 => "S@STONRM"
+  AR0500 => "S@CITY"
+  AR0502 => "S@GENRIC"
+  AR0503 => "S@STONRM"
+  AR0516 => "S@PLAIN"
+  AR0521 => "S@PLAIN"
+  AR0526 => "S@STONRM"
+  AR0600 => "S@PLAIN"
+  AR0601 => "S@PLAIN"
+  AR0602 => "S@STONCR"
+  AR0603 => "S@STONCR"
+  AR0604 => "S@AUDTRM"
+  AR0605 => "S@CONCRT"
+  AR0606 => "S@STONRM"
+  AR0700 => "S@CITY"
+  AR0701 => "S@STONCR"
+  AR0705 => "S@STONCR"
+  AR0711 => "S@STONCR"
+  AR0800 => "S@CITY"
+  AR0801 => "S@STONCR"
+  AR0802 => "S@STONCR"
+  AR0803 => "S@STONCR"
+  AR0804 => "S@STONRM"
+  AR0808 => "S@STONCR"
+  AR0809 => "S@STONCR"
+  AR0900 => "S@CITY"
+  AR1000 => "S@CITY"
+  AR1100 => "S@FOREST"
+  AR1106 => "S@CAVE"
+  AR1200 => "S@FOREST"
+  AR1201 => "S@CAVE"
+  AR1202 => "S@STONCR"
+  AR1203 => "S@ARENA"
+  AR1301 => "S@STONCR"
+  AR1302 => "S@STONCR"
+  AR1303 => "S@STONCR"
+  AR1400 => "S@FOREST"
+  AR1401 => "S@STONCR"
+  AR1402 => "S@ARENA"
+  AR1403 => "S@CAVE"
+  AR1404 => "S@FOREST"
+  AR1501 => "S@CAVE"
+  AR1502 => "S@AUDTRM"
+  AR1503 => "S@CAVE"
+  AR1504 => "S@STONRM"
+  AR1505 => "S@STONRM"
+  AR1506 => "S@CAVE"
+  AR1507 => "S@STONRM"
+  AR1508 => "S@STONRM"
+  AR1509 => "S@CAVE"
+  AR1510 => "S@CAVE"
+  AR1511 => "S@STONRM"
+  AR1512 => "S@STONCR"
+  AR1513 => "S@STONCR"
+  AR1514 => "S@STONCR"
+  AR1515 => "S@STONCR"
+  AR1516 => "S@STONCR"
+  AR1600 => "S@CITY"
+  AR1608 => "S@STONCR"
+  AR1610 => "S@STONRM"
+  AR1800 => "S@FOREST"
+  AR2000 => "S@CITY"
+  AR2100 => "S@STONCR"
+  AR2101 => "S@STONCR"
+  AR2300 => "S@AUDTRM"
+  AR2400 => "S@STONCR"
+  AR2401 => "S@STONCR"
+  AR2402 => "S@STONCR"
+  AR2500 => "S@FOREST"
+  AR2600 => "S@FOREST"
+  AR2601 => "S@FOREST"
+  AR2602 => "S@CAVE"
+  AR2700 => "S@FOREST"
+  AR2800 => "S@CITY"
+  AR2900 => "S@ARENA"
+  AR2901 => "S@CAVE"
+  AR2902 => "S@CAVE"
+  AR2903 => "S@CAVE"
+  AR2904 => "S@STONCR"
+  AR2905 => "S@CAVE"
+  AR3000 => "S@FOREST"
+  AR3001 => "S@STONCR"
+  AR3003 => "S@STONRM"
+  AR3004 => "S@STONRM"
+  AR3005 => "S@STONRM"
+  AR3006 => "S@STONRM"
+  AR3007 => "S@STONCR"
+  AR3008 => "S@STONCR"
+  AR3009 => "S@STONCR"
+  AR3010 => "S@STONCR"
+  AR3011 => "S@STONRM"
+  AR3012 => "S@STONRM"
+  AR3013 => "S@STONRM"
+  AR3014 => "S@STONRM"
+  AR3015 => "S@CAVE"
+  AR3016 => "S@STONCR"
+  AR3017 => "S@CONCRT"
+  AR3018 => "S@ARENA"
+  AR3019 => "S@AUDTRM"
+  AR3020 => "S@AUDTRM"
+  AR3021 => "S@STONCR"
+  AR3022 => "S@STONRM"
+  AR3023 => "S@STONCR"
+  AR3024 => "S@ARENA"
+  AR3025 => "S@CAVE"
+  AR3026 => "S@GENRIC"
+  AR3027 => "S@STONRM"
+  AR3301 => "S@STONRM"
+  AR3401 => "S@STONCR"
+  AR3497 => "S@STONRM"
+  AR3901 => "S@STONRM"
+  AR4000 => "S@FOREST"
+  AR4101 => "S@CAVE"
+  AR4102 => "S@STONRM"
+  AR4103 => "S@CAVE"
+  AR4199 => "S@STONRM"
+  AR4401 => "S@STONCR"
+  AR4402 => "S@STONCR"
+  AR4403 => "S@STONCR"
+  AR4404 => "S@CAVE"
+  AR4405 => "S@STONRM"
+  AR5000 => "S@CITY"
+  AR5006 => "S@STONCR"
+  AR5007 => "S@STONCR"
+  AR5013 => "S@STONCR"
+  AR5201 => "S@AUDTRM"
+  AR5202 => "S@FOREST"
+  AR5204 => "S@CONCRT"
+  AR5300 => "S@FOREST"
+  AR5301 => "S@FOREST"
+  AR5509 => "S@CAVE"
+  AR6001 => "S@STONCR"
+  AR6002 => "S@STONRM"
+  AR6003 => "S@CAVE"
+  AR6004 => "S@ARENA"
+  AR6005 => "S@ARENA"
+  AR6008 => "S@CAVE"
+  AR6011 => "S@CAVE"
+  AR6100 => "S@FOREST"
+  AR6101 => "S@CAVE"
+  AR6102 => "S@CAVE"
+  AR6103 => "S@CAVE"
+  AR6104 => "S@ARENA"
+  AR6105 => "S@STONRM"
+  AR6106 => "S@CONCRT"
+  AR6107 => "S@STONRM"
+  AR6109 => "S@CONCRT"
+  AR6110 => "S@AUDTRM"
+  AR6513 => "S@GENRIC"
+  AR6515 => "S@STONCR"
+  AR6519 => "S@STONCR"
+  AR6560 => "S@STONCR"
+  AR6700 => "S@CITY"
+  AR7000 => "S@FOREST"
+  AR7200 => "S@CITY"
+  AR7223 => "S@CITY"
+  AR7246 => "S@HALWAY"
+  AR7300 => "S@CITY"
+  AR7324 => "S@STONCR"
+  AR7325 => "S@STONCR"
+  AR7326 => "S@STONCR"
+  AR7400 => "S@CITY"
+  AR7600 => "S@CITY"
+  AR7603 => "S@STONRM"
+  AR7606 => "S@STONRM"
+  AR7700 => "S@CITY"
+  AR7800 => "S@CITY"
+  AR8000 => "S@CITY"
+  AR8100 => "S@CITY"
+  AR8200 => "S@CITY"
+  AR8301 => "S@STONCR"
+  AR8400 => "S@FOREST"
+  AR8403 => "S@STONRM"
+  AR8500 => "S@FOREST"
+  AR8501 => "S@CAVE"
+  AR8600 => "S@FOREST"
+  AR8601 => "S@STONCR"
+  AR8602 => "S@STONCR"
+  AR8603 => "S@STONCR"
+  AR8604 => "S@STONCR"
+  AR8700 => "S@FOREST"
+  AR8703 => "S@CAVE"
+  AR8800 => "S@FOREST"
+  AR9000 => "S@FOREST"
+  AR9100 => "S@FOREST"
+  AR9501 => "S@STONCR"
+  AR9798 => "S@STONCR"
+  ARAM00 => "S@FOREST"
+  ARD001 => "S@STONRM"
+  ARD002 => "S@STONRM"
+  ARD003 => "S@STONRM"
+  ARD004 => "S@STONRM"
+  ARD005 => "S@STONRM"
+  ARD006 => "S@CONCRT"
+  ARD007 => "S@CAVE"
+  ARD008 => "S@CAVE"
+  ARD009 => "S@CAVE"
+  ARD010 => "S@CAVE"
+  ARD011 => "S@STONCR"
+  ARD012 => "S@STONCR"
+  ARD013 => "S@STONCR"
+  ARD014 => "S@STONCR"
+  ARD015 => "S@STONRM"
+  ARD016 => "S@CONCRT"
+  ARU009 => "S@STONCR"
+  ARW012 => "S@STONCR"
+  ARW505 => "S@GENRIC"
+END
+
+ACTION_PHP_EACH ary_assign_eax_presets AS area => eax_preset BEGIN
+  APPEND ~sndresrf.2da~ ~%area% %eax_preset%~ UNLESS ~^%area%~
+END
+
+COPY_EXISTING ~sndresrf.2da~ ~override~
+  PRETTY_PRINT_2DA
+BUT_ONLY
+
 // Restore & Tweak Soundsets
 BEGIN @230 DESIGNATED 230 LABEL ~s@-IS-Restore-Tweak-Soundsets~
 REQUIRE_PREDICATE (GAME_IS ~tob bgee bg2ee eet~) @1
