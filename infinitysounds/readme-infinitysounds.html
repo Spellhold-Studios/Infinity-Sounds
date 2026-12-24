@@ -232,8 +232,8 @@
       <h1>Infinity Sounds</h1>
         <p class="skellymod">A mod for Baldur's Gate II</p>
         <div class="modinfo-box">
-          <p class="modinfo">Version 2.2</p>
-          <p class="modinfo"><a href="http://www.shsforums.net/files/file/1286-infinity-sounds/">Download</a> &nbsp;|&nbsp; <a href="http://www.shsforums.net/forum/688-infinity-sounds/">Forum</a> &nbsp;|&nbsp; <a href="https://discord.gg/pE2Njbdb2a">Discord</a> &nbsp;|&nbsp; <a href="https://github.com/Spellhold-Studios/Infinity-Sounds">GitHub</a></p>
+          <p class="modinfo">Version 2.3</p>
+          <p class="modinfo"><a href="https://github.com/Spellhold-Studios/Infinity-Sounds/releases/latest">Download</a> &nbsp;|&nbsp; <a href="https://www.shsforums.net/forum/688-infinity-sounds/">Forum</a> &nbsp;|&nbsp; <a href="https://discord.gg/pE2Njbdb2a">Discord</a> &nbsp;|&nbsp; <a href="https://github.com/Spellhold-Studios/Infinity-Sounds">GitHub</a></p>
         </div>
     </header>
     <nav>
@@ -262,6 +262,7 @@
             <a href="#restore-bg1-ambient-sounds">Restore BG1 Ambient Sounds</a>
             <a href="#restore-environmental-audio">Restore Environmental &amp; Positional Audio</a>
             <a href="#enhance-positional-audio">Enhance Positional Audio</a>
+            <a href="#more-eax-presets">More EAX Reverb Presets</a>
             <a href="#restore-tweak-soundsets">Restore &amp; Tweak Soundsets</a>
             <a href="#more-existence-sounds">More Existence Sounds</a>
             <a href="#tweak-existence-sound-delay">Tweak Existence Sound Delay</a>
@@ -306,6 +307,7 @@
         <h2>Compatibility</h2>
         <p>If possible, <strong>try to install this mod last</strong> before <a href="https://github.com/Spellhold-Studios/Generalized-Biffing">biffing</a>. Infinity Sounds does not add any new game content or change any of the game rules; therefore, it will most likely not benefit from patches introduced by other mods. If other mods require the same, choose the most convenient order for quick uninstallation of components.</p>
         <p>If you intend to use <a href="https://github.com/omni-axa/Lolfixer">Lolfixer</a>, <strong>install it before Infinity Sounds</strong>.</p>
+        <p>The <a href="https://github.com/Spellhold-Studios/aTweaks">aTweaks</a> component <a href="https://mods.shsforums.net/readmes/atweaks/readme_atweaks.html#components">Distinctive Creature Soundsets</a> is <strong>currently incompatible with Infinity Sounds</strong>.</p>
         <p class="note">In any case, try to avoid installing Infinity Sounds before mods that overwrite, add, or modify: spells, items, or creatures.</p>
       </section>
       <section>
@@ -330,7 +332,7 @@
       <section>
         <a class="jumplink" id="components"></a>
         <h2>Components</h2>
-        <p>Infinity Sounds includes a total of twenty distinct components. <strong>Please read each description carefully before installing</strong>.</p>
+        <p>Infinity Sounds includes a total of 21 distinct components. <strong>Please read each description carefully before installing</strong>.</p>
           <section class="component">
             <a class="jumplink" id="restore-bg1-spellcasting-voices"></a>
             <h3>Restore BG1 Spellcasting Voices</h3>
@@ -417,6 +419,12 @@
             <h3>Restore Environmental &amp; Positional Audio</h3>
             <p class="subheading-box"><span class="subheading">BG2&nbsp; BGT</span></p>
             <p>The original edition of BG2 utilized the now-deprecated DirectSound3D and EAX 2.0 for hardware-accelerated audio positioning and sound effects (e.g., reverb and occlusion). Thanks to <a href="https://github.com/kcat/dsoal">DSOAL</a>, this component revives environmental and positional audio in the classic BG2, without the need for legacy hardware or drivers.</p>
+            <p>There are three subcomponents available:</p>
+            <ul>
+              <li><b>Headphones - Crossfeed</b>: Improves the listening experience on headphones by reducing the harsh stereo channel separation with the Bauer stereophonic-to-binaural (BS2B) filter.</li>
+              <li><b>Headphones - HRTF</b>: Enables support for personalized head-related transfer function (HRTF) profiles in the MHR format, designed to reproduce surround sound on headphones. Extract your profile into the game directory. If you do not provide an MHR file, the generic built-in profile (KEMAR) will be used instead.</li>
+              <li><b>Speakers</b>: Attempts to detect your speaker output channel configuration from the system, with a fallback to stereo.</li>
+            </ul>
             <p>Advanced users may tweak the settings in alsoft.ini located in the game directory.</p>
             <p class="note">DSOAL currently does not support EAX 2.0 occlusion effects in BG2, which, in this particular game, are supposed to muffle sounds farther away from the center of the screen. As a result, some sounds will not be processed correctly and may seem to blare at a distance.</p>
             <p class="note">Some players experience crashes on game launch with this component installed. Sadly, certain combinations of Windows versions and system configuration may prevent the use of wrappers like DSOAL. Please report any issues so the sources of the crashes can be investigated further.</p>
@@ -425,10 +433,18 @@
             <a class="jumplink" id="enhance-positional-audio"></a>
             <h3>Enhance Positional Audio</h3>
             <p class="subheading-box"><span class="subheading">BG:EE&nbsp; SoD&nbsp; BG2:EE&nbsp; EET</span></p>
-            <p>While the EEs do not support EAX, positional audio still works through OpenAL, the default API. Unfortunately, due to the lack of configurability, many find the listening experience inadequate, especially with headphones. This is mostly because of the exaggerated panning that splits sounds into either the left or right channel.</p>
-            <p>This component adds the configurable software implementation of the API, <a href="https://github.com/kcat/openal-soft">OpenAL Soft</a>, with crossfeed filters enabled to mitigate the channel separation.</p>
+            <p>While the EEs do not support EAX, positional audio still works through OpenAL, the default API. Unfortunately, due to the lack of configurability, many find the listening experience inadequate, especially on headphones. This is mostly because of the exaggerated panning that splits sounds into either the left or right channel.</p>
+            <p>This component adds the configurable software implementation of the API, <a href="https://github.com/kcat/openal-soft">OpenAL Soft</a>. Its subcomponent descriptions are the same as in <a href="#restore-environmental-audio">Restore Environmental &amp; Positional Audio</a>.</p>
             <p>Advanced users may tweak the settings in alsoft.ini located in the game directory.</p>
             <p class="note">Only the Windows binaries could be provided. Advanced macOS and Linux users can try to build, install, and configure OpenAL Soft following the official <a href="https://github.com/kcat/openal-soft/blob/master/README.md">instructions</a>.</p>
+          </section>
+          <section class="component">
+            <a class="jumplink" id="more-eax-presets"></a>
+            <h3>More EAX Reverb Presets</h3>
+            <p class="subheading-box"><span class="subheading">BG2&nbsp; BGT</span></p>
+            <p>You can read more about Environmental Audio eXtensions (EAX) in <a href="https://www.shsforums.net/topic/62307-eax-sound-processing-in-bg2/">this forum thread</a>.</p>
+            <p>This component adds 26 reverb environments with their reference properties based on the official EAX 1.0 specification. The new environments are defined as custom presets recognized by the game engine and assigned to areas based on their profiles, e.g., dungeon, cave, forest, city, arena, mountains, etc.</p>
+            <p class="note">This is a work in progress. More areas will have new reverb presets in future versions.</p>
           </section>
           <section class="component">
             <a class="jumplink" id="restore-tweak-soundsets"></a>
@@ -483,6 +499,7 @@
         <h3 class="smaller">Contributors</h3>
           <ul class="nosquares">
             <li>Salk &nbsp;&ndash;&nbsp; component <a href="#additional-npc-voiceovers">Additional NPC Voiceovers</a></li>
+            <li>ElGamerViejuno &nbsp;&ndash;&nbsp; Spanish setup prompts and subtitles translation <a href="#restore-npc-voiceovers">Restore NPC Voiceovers</a></li>
             <li>Selphira &nbsp;&ndash;&nbsp; French setup prompts and subtitles translation for <a href="#restore-npc-voiceovers">Restore NPC Voiceovers</a></li>
             <li>Ychap &nbsp;&ndash;&nbsp; German voiceover transcription for <a href="#restore-npc-voiceovers">Restore NPC Voiceovers</a></li>
             <li>yota13 &nbsp;&ndash;&nbsp; Russian subtitles translation for <a href="#restore-npc-voiceovers">Restore NPC Voiceovers</a></li>
@@ -498,7 +515,7 @@
             <li>Andrea C. for extensive beta-testing, bug reports, and tons of invaluable feedback.</li>
             <li>Insomniator for receiving the suggestions and adding the requested features to TobEx AfterLife.</li>
             <li>Salk for testing since the earliest version, hiring the voiceover artists, and offering the additional voiceovers to be part of this mod.</li>
-            <li>Everyone from <a href="http://www.shsforums.net/">Spellhold Studios</a>, <a href="https://www.gibberlings3.net/forums">The Gibberlings Three</a>, <a href="https://forums.pocketplane.net/">Pocket Plane Group</a>, <a href="http://forums.blackwyrmlair.net/">The Black Wyrm's Lair</a>, and other modding communities for keeping the Infinity Engine running.</li>
+            <li>Everyone from <a href="https://www.shsforums.net/">Spellhold Studios</a>, <a href="https://www.gibberlings3.net/forums">The Gibberlings Three</a>, <a href="https://forums.pocketplane.net/">Pocket Plane Group</a>, <a href="http://forums.blackwyrmlair.net/">The Black Wyrm's Lair</a>, and other modding communities for keeping the Infinity Engine running.</li>
           </ul>
         <h3 class="smaller">Tools used</h3>
           <ul>
@@ -518,6 +535,22 @@
       <section class="vhist">
         <a class="jumplink" id="version-history"></a>
         <h2>Version history</h2>
+        <h3 class="smaller">2.3<span class="vhistsubheading">(24 December 2026)</span></h3>
+          <ul>
+            <li>New component: More EAX Reverb Presets</li>
+            <li>Restore Environmental &amp; Positional Audio / Enhance Positional Audio:
+              <ul class="nested-list">
+                <li>Support for personalized HRTF profiles</li>
+                <li>Added crossfeed to stereo speakers</li>
+              </ul>
+            </li>
+            <li>Restore NPC Voiceovers: Spanish subtitles translation (thanks to ElGamerViejuno)</li>
+            <li>Tweak Sound Channel Volume Levels: increased the volume of voice channels</li>
+            <li>More Existence Sounds: split gibberling existence sounds into shorter variants</li>
+            <li>Added an option to install all components at once</li>
+            <li>Updated DSOAL to r699 and OpenAL Soft to r11245</li>
+            <li>Updated iconv to v1.19</li>
+          </ul>
         <h3 class="smaller">2.2<span class="vhistsubheading">(9 July 2025)</span></h3>
           <ul>
             <li>Restore NPC Voiceovers: French subtitles translation (thanks to Selphira)</li>

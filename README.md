@@ -3,7 +3,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Spellhold-Studios/Infinity-Sounds/total?color=%2392403a)](https://github.com/Spellhold-Studios/Infinity-Sounds/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%a0%20macOS%20%a0%20Linux%20%a0%20Project%20Infinity-%2392403a)](https://github.com/Spellhold-Studios/Infinity-Sounds/releases)
 [![Games](https://img.shields.io/badge/games-BG2%20%a0%20BGT%20%a0%20BG%3AEE%20%a0%20SoD%20%a0%20BG2%3AEE%20%a0%20EET-%2392403a)](https://github.com/Spellhold-Studios/Infinity-Sounds/releases)
-[![Language](https://img.shields.io/badge/language-en%20%a0%20de%20%a0%20fr%20%a0%20pl%20%a0%20ru-%2392403a)](https://github.com/Spellhold-Studios/Infinity-Sounds/releases)
+[![Language](https://img.shields.io/badge/language-en%20%a0%20de%20%a0%20es%20%a0%20fr%20%a0%20pl%20%a0%20ru-%2392403a)](https://github.com/Spellhold-Studios/Infinity-Sounds/releases)
 
 <!--
 Badges white space separator: %20%a0%20
@@ -55,11 +55,12 @@ In a nutshell, Infinity Sounds is a mod for Baldur's Gate II that aims to improv
 13. Restore BG1 Ambient Sounds
 14. Restore Environmental & Positional Audio
 15. Enhance Positional Audio
-16. Restore & Tweak Soundsets
-17. More Existence Sounds
-18. Tweak Existence Sound Delay
-19. Restore NPC Voiceovers
-20. Additional NPC Voiceovers (by Salk)
+16. More EAX Reverb Presets
+17. Restore & Tweak Soundsets
+18. More Existence Sounds
+19. Tweak Existence Sound Delay
+20. Restore NPC Voiceovers
+21. Additional NPC Voiceovers (by Salk)
 
 ## Credits
 
