@@ -418,16 +418,15 @@
             <a class="jumplink" id="restore-environmental-audio"></a>
             <h3>Restore Environmental &amp; Positional Audio</h3>
             <p class="subheading-box"><span class="subheading">BG2&nbsp; BGT</span></p>
-            <p>The original edition of BG2 utilized the now-deprecated DirectSound3D and EAX 2.0 for hardware-accelerated audio positioning and sound effects (e.g., reverb and occlusion). Thanks to <a href="https://github.com/kcat/dsoal">DSOAL</a>, this component revives environmental and positional audio in the classic BG2, without the need for legacy hardware or drivers.</p>
+            <p>The original edition of BG2 utilized the now-deprecated DirectSound3D and Environmental Audio Extensions (EAX) for hardware-accelerated audio positioning and sound effects (e.g., reverb and occlusion). Thanks to <a href="https://github.com/kcat/dsoal">DSOAL</a>, this component revives environmental and positional audio in the classic BG2, without the need for legacy hardware or drivers.</p>
             <p>There are three subcomponents available:</p>
             <ul>
               <li><b>Headphones - Crossfeed</b>: Improves the listening experience on headphones by reducing the harsh stereo channel separation with the Bauer stereophonic-to-binaural (BS2B) filter.</li>
-              <li><b>Headphones - HRTF</b>: Enables support for personalized head-related transfer function (HRTF) profiles in the MHR format, designed to reproduce surround sound on headphones. Extract your profile into the game directory. If you do not provide an MHR file, the generic built-in profile (KEMAR) will be used instead.</li>
+              <li><b>Headphones - HRTF</b>: Enables support for personalized head-related transfer function (HRTF) profiles in the MHR format, designed to reproduce surround sound on headphones. Extract your profile into the game directory. If you do not provide an MHR file, the generic built-in profile (SADIE II D1) will be used instead. You can read more about HRTF in <a href="https://www.shsforums.net/topic/62363-personalized-hrtf-profile/">this thread</a>.</li>
               <li><b>Speakers</b>: Attempts to detect your speaker output channel configuration from the system, with a fallback to stereo.</li>
             </ul>
-            <p>Advanced users may tweak the settings in alsoft.ini located in the game directory.</p>
+            <p>Advanced users may tweak the settings in <b>alsoft.ini</b> located in the game directory.</p>
             <p class="note">DSOAL currently does not support EAX 2.0 occlusion effects in BG2, which, in this particular game, are supposed to muffle sounds farther away from the center of the screen. As a result, some sounds will not be processed correctly and may seem to blare at a distance.</p>
-            <p class="note">Some players experience crashes on game launch with this component installed. Sadly, certain combinations of Windows versions and system configuration may prevent the use of wrappers like DSOAL. Please report any issues so the sources of the crashes can be investigated further.</p>
           </section>
           <section class="component">
             <a class="jumplink" id="enhance-positional-audio"></a>
@@ -435,15 +434,15 @@
             <p class="subheading-box"><span class="subheading">BG:EE&nbsp; SoD&nbsp; BG2:EE&nbsp; EET</span></p>
             <p>While the EEs do not support EAX, positional audio still works through OpenAL, the default API. Unfortunately, due to the lack of configurability, many find the listening experience inadequate, especially on headphones. This is mostly because of the exaggerated panning that splits sounds into either the left or right channel.</p>
             <p>This component adds the configurable software implementation of the API, <a href="https://github.com/kcat/openal-soft">OpenAL Soft</a>. Its subcomponent descriptions are the same as in <a href="#restore-environmental-audio">Restore Environmental &amp; Positional Audio</a>.</p>
-            <p>Advanced users may tweak the settings in alsoft.ini located in the game directory.</p>
+            <p>Advanced users may tweak the settings in <b>alsoft.ini</b> located in the game directory.</p>
             <p class="note">Only the Windows binaries could be provided. Advanced macOS and Linux users can try to build, install, and configure OpenAL Soft following the official <a href="https://github.com/kcat/openal-soft/blob/master/README.md">instructions</a>.</p>
           </section>
           <section class="component">
             <a class="jumplink" id="more-eax-presets"></a>
             <h3>More EAX Reverb Presets</h3>
             <p class="subheading-box"><span class="subheading">BG2&nbsp; BGT</span></p>
-            <p>You can read more about Environmental Audio eXtensions (EAX) in <a href="https://www.shsforums.net/topic/62307-eax-sound-processing-in-bg2/">this forum thread</a>.</p>
-            <p>This component adds 26 reverb environments with their reference properties based on the official EAX 1.0 specification. The new environments are defined as custom presets recognized by the game engine and assigned to areas based on their profiles, e.g., dungeon, cave, forest, city, arena, mountains, etc.</p>
+            <p>You can read more about Environmental Audio Extensions (EAX) in <a href="https://www.shsforums.net/topic/62307-eax-sound-processing-in-bg2/">this thread</a>.</p>
+            <p>This component adds 26 reverb environments with their reference properties based on the official EAX 1.0 specifications. The new environments are defined as custom presets recognized by the game engine and assigned to areas based on their profiles, e.g., dungeon, cave, forest, city, arena, mountains, etc.</p>
             <p class="note">This is a work in progress. More areas will have new reverb presets in future versions.</p>
           </section>
           <section class="component">
