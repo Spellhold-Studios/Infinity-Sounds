@@ -29,8 +29,9 @@
 @221 = ~Mejorar audio posicional~
 @222 = ~Auriculares - Crossfeed~
 @223 = ~Auriculares - HRTF~
-@224 = ~Altavoces~
-@228 = ~Mas preajustes de reverberacion EAX~
+@224 = ~Altavoces - UHJ~
+@225 = ~Altavoces~
+@229 = ~Mas preajustes de reverberacion EAX~
 @230 = ~Restaurar y ajustar conjuntos de sonidos~
 @240 = ~Mas sonidos de presencia~
 @250 = ~Ajustar retardo de sonidos de presencia~

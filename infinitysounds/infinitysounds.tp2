@@ -937,14 +937,27 @@ END
 
 INCLUDE ~infinitysounds/setup/220-restore-eax.tpa~
 
+// Speakers - UHJ
+BEGIN @224 SUBCOMPONENT @220 DESIGNATED 224 LABEL ~s@-IS-Restore-EAX-Speakers-UHJ~
+REQUIRE_PREDICATE (GAME_IS ~tob~) @1
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ary_alsoft_cfg BEGIN
+  channels        => stereo
+  stereo-mode     => speakers
+  stereo-encoding => uhj
+  decode-filter   => fir512
+  encode-filter   => fir512
+END
+
+INCLUDE ~infinitysounds/setup/220-restore-eax.tpa~
+
 // Speakers
-BEGIN @224 SUBCOMPONENT @220 DESIGNATED 224 LABEL ~s@-IS-Restore-EAX-Speakers~
+BEGIN @225 SUBCOMPONENT @220 DESIGNATED 225 LABEL ~s@-IS-Restore-EAX-Speakers~
 REQUIRE_PREDICATE (GAME_IS ~tob~) @1
 
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ary_alsoft_cfg BEGIN
   stereo-mode     => speakers
   stereo-encoding => basic
-  cf_level        => 3
 END
 
 INCLUDE ~infinitysounds/setup/220-restore-eax.tpa~
@@ -952,7 +965,7 @@ INCLUDE ~infinitysounds/setup/220-restore-eax.tpa~
 // Enhance Positional Audio
 
 // Headphones - Crossfeed
-BEGIN @222 SUBCOMPONENT @221 DESIGNATED 225 LABEL ~s@-IS-Enhance-Pos-Audio-Xfeed~
+BEGIN @222 SUBCOMPONENT @221 DESIGNATED 282 LABEL ~s@-IS-Enhance-Pos-Audio-Xfeed~
 REQUIRE_PREDICATE (!GAME_IS ~tob~) @5
 REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet~) @1
 REQUIRE_PREDICATE (~%WEIDU_OS%~ STR_EQ ~win32~) @12
@@ -967,7 +980,7 @@ END
 INCLUDE ~infinitysounds/setup/221-enhance-3d-audio.tpa~
 
 // Headphones - HRTF
-BEGIN @223 SUBCOMPONENT @221 DESIGNATED 226 LABEL ~s@-IS-Enhance-Pos-Audio-HRTF~
+BEGIN @223 SUBCOMPONENT @221 DESIGNATED 283 LABEL ~s@-IS-Enhance-Pos-Audio-HRTF~
 REQUIRE_PREDICATE (!GAME_IS ~tob~) @5
 REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet~) @1
 REQUIRE_PREDICATE (~%WEIDU_OS%~ STR_EQ ~win32~) @12
@@ -980,8 +993,24 @@ END
 
 INCLUDE ~infinitysounds/setup/221-enhance-3d-audio.tpa~
 
+// Speakers - UHJ
+BEGIN @224 SUBCOMPONENT @221 DESIGNATED 284 LABEL ~s@-IS-Enhance-Pos-Audio-Speakers-UHJ~
+REQUIRE_PREDICATE (!GAME_IS ~tob~) @5
+REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet~) @1
+REQUIRE_PREDICATE (~%WEIDU_OS%~ STR_EQ ~win32~) @12
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ary_alsoft_cfg BEGIN
+  channels        => stereo
+  stereo-mode     => speakers
+  stereo-encoding => uhj
+  decode-filter   => fir512
+  encode-filter   => fir512
+END
+
+INCLUDE ~infinitysounds/setup/221-enhance-3d-audio.tpa~
+
 // Speakers
-BEGIN @224 SUBCOMPONENT @221 DESIGNATED 227 LABEL ~s@-IS-Enhance-Pos-Audio-Speakers~
+BEGIN @225 SUBCOMPONENT @221 DESIGNATED 285 LABEL ~s@-IS-Enhance-Pos-Audio-Speakers~
 REQUIRE_PREDICATE (!GAME_IS ~tob~) @5
 REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet~) @1
 REQUIRE_PREDICATE (~%WEIDU_OS%~ STR_EQ ~win32~) @12
@@ -989,13 +1018,12 @@ REQUIRE_PREDICATE (~%WEIDU_OS%~ STR_EQ ~win32~) @12
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ary_alsoft_cfg BEGIN
   stereo-mode     => speakers
   stereo-encoding => basic
-  cf_level        => 3
 END
 
 INCLUDE ~infinitysounds/setup/221-enhance-3d-audio.tpa~
 
 // More EAX Reverb Presets
-BEGIN @228 DESIGNATED 228 LABEL ~s@-IS-More-EAX-Presets~
+BEGIN @229 DESIGNATED 229 LABEL ~s@-IS-More-EAX-Presets~
 REQUIRE_PREDICATE (GAME_IS ~tob~) @1
 
 PRINT @3 SILENT
